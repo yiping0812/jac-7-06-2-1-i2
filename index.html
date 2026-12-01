@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>二元一次聯立方程式的圖形應用｜互動式學習講義</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+  body{font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',system-ui,sans-serif;background:#f8fafc;color:#1e293b;font-size:19px;line-height:1.7}
+  /* 全頁字級：比 Tailwind 預設各大 3px */
+  .text-xs{font-size:15px!important;line-height:1.65!important}
+  .text-sm{font-size:17px!important;line-height:1.7!important}
+  .text-base{font-size:19px!important}
+  .text-lg{font-size:21px!important}
+  .text-xl{font-size:23px!important}
+  .text-2xl{font-size:27px!important}
+  .text-3xl{font-size:33px!important}
+  .text-4xl{font-size:39px!important}
+  @media(min-width:768px){.md\:text-4xl{font-size:39px!important}}
+  .hidden{display:none!important}
+  .katex{font-size:1.06em}
+  .katex-display{margin:.5em 0;overflow-x:auto;overflow-y:hidden}
+  button{cursor:pointer}
+  .opt-lab{margin-right:.55em}
+  .opt-btn{padding:.65rem .9rem;text-align:left;background:#fff;border:1px solid #cbd5e1;border-radius:.5rem;font-size:17px;font-weight:400;transition:.15s}
+  .opt-btn:hover{border-color:#3b82f6;background:#eff6ff}
+  .opt-btn.ok{background:#dcfce7;border-color:#22c55e;color:#166534}
+  .opt-btn.bad{background:#fee2e2;border-color:#f87171;color:#991b1b}
+  .fb{display:none;margin-top:.6rem;padding:.6rem .8rem;border-radius:.5rem;font-size:15px}
+  .fb.show{display:block}
+  .fb.good{background:#f0fdf4;border:1px solid #86efac;color:#166534}
+  .fb.warn{background:#fef2f2;border:1px solid #fca5a5;color:#991b1b}
+  .note-ok{background:#f0fdf4;border:1px solid #86efac;color:#166534}
+  .note-info{background:#eff6ff;border:1px solid #bfdbfe;color:#1e40af}
+  .btn-main{background:#2563eb;color:#fff;font-weight:700;border-radius:.5rem;padding:.45rem .9rem;font-size:15px}
+  .btn-main:hover{background:#1d4ed8}
+  .btn-green{background:#16a34a;color:#fff;font-weight:700;border-radius:.5rem;padding:.45rem .9rem;font-size:15px}
+  .btn-green:hover{background:#15803d}
+  .btn-ghost{background:#fff;border:1px solid #cbd5e1;color:#334155;font-weight:700;border-radius:.5rem;padding:.4rem .8rem;font-size:15px}
+  .btn-ghost:hover{background:#eff6ff;border-color:#93c5fd}
+  .btn-ghost.sel{background:#2563eb;border-color:#2563eb;color:#fff}
+  .pill{border:1px solid #e2e8f0;color:#94a3b8;border-radius:999px;padding:.35rem .5rem;text-align:center;font-size:15px;font-weight:700;background:#fff;transition:.2s}
+  .pill.active{color:#047857;border-color:#6ee7b7;background:#ecfdf5}
+  .pill.done{color:#166534;border-color:#86efac;background:#f0fdf4}
+  .dict-card{background:#f0f9ff;border:1px solid #e0f2fe;border-radius:.75rem;padding:.9rem 1rem}
+  .op-line{display:none;padding:.55rem .8rem;margin:.45rem 0;border-radius:.5rem;border:1px solid #e2e8f0;background:#fff;text-align:center;font-size:15px}
+  .op-line.show{display:block;animation:fadeUp .3s ease both}
+  .op-line.focus{background:#eff6ff;border-color:#bfdbfe}
+  .op-line.success{background:#f0fdf4;border-color:#86efac}
+  .op-line .optag{display:block;font-size:15px;font-weight:700;color:#64748b;margin-bottom:.15rem}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  /* 步驟 4：挖空格 + 拖拉 */
+  .fillbox{display:inline-block;min-width:3.4em;min-height:1.9em;vertical-align:middle;margin:0 .3em;padding:0 .4em;border:2px dashed #94a3b8;border-radius:.5rem;background:#f8fafc;text-align:center;line-height:1.9em;cursor:pointer}
+  .fillbox.over{border-color:#2563eb;background:#eff6ff}
+  .fillbox.ok{border:2px solid #22c55e;background:#dcfce7;cursor:default}
+  .fillbox.bad{border-color:#f87171;background:#fee2e2;animation:shake .35s}
+  .chipx{display:inline-block;padding:.25rem .85rem;margin:.2rem;background:#fff;border:1px solid #cbd5e1;border-radius:999px;cursor:grab;user-select:none;font-size:17px}
+  .chipx:hover{border-color:#3b82f6;background:#eff6ff}
+  .chipx.sel{border-color:#2563eb;background:#dbeafe;box-shadow:0 0 0 3px #bfdbfe}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+  .sysbox{background:#fff;border:1px solid #e2e8f0;border-radius:.5rem;padding:.2rem .5rem}
+
+  .ptbl{border-collapse:collapse;width:100%;font-size:15px;background:#fff}
+  .ptbl th,.ptbl td{border:1px solid #e2e8f0;padding:.2rem .4rem;text-align:center}
+  .planebox{background:#fff;border:1px solid #e2e8f0;border-radius:.75rem;padding:.4rem}
+  .planebox svg{display:block;width:100%;max-width:360px;margin:0 auto}
+  .partpill{padding:.3rem .8rem;border-radius:999px;border:2px solid #cbd5e1;background:#fff;color:#64748b;font-size:14px;font-weight:700}
+  .partpill.on{border-color:#2563eb;background:#dbeafe;color:#1d4ed8}
+  .partpill.done{border-color:#22c55e;background:#dcfce7;color:#15803d}
+</style>
+</head>
+<body class="p-4 md:p-8">
+<div class="max-w-4xl mx-auto">
+
+  <header class="text-center mb-5">
+    <h1 class="text-3xl md:text-4xl font-black text-slate-800 mb-1">📘 二元一次聯立方程式的圖形應用</h1>
+    <p class="text-sm text-slate-500 font-bold">互動式學習講義：兩直線與坐標軸圍成的三角形面積</p>
+  </header>
+
+  <section class="bg-white rounded-xl shadow-sm border p-5 mb-5">
+    <h2 class="font-bold text-slate-700 mb-3">📖 觀念小辭典 <span class="text-xs text-slate-400 font-normal">（闖關時會一個一個學到，現在看不懂沒關係）</span></h2>
+    <div class="grid md:grid-cols-3 gap-3 text-sm">
+      <div class="dict-card"><b>和坐標軸的交點</b><br>想知道直線和 $y$ 軸相交在哪裡，就令 $x=0$，求出 $y$；想知道和 $x$ 軸相交在哪裡，就令 $y=0$，求出 $x$。</div>
+      <div class="dict-card"><b>底與高</b><br>底：三角形在坐標軸上的那一邊。高：第三個頂點，到那條坐標軸的距離。</div>
+      <div class="dict-card"><b>三角形面積</b><br>面積 $=$ 底 $\times$ 高 $\div\,2$。</div>
+    </div>
+  </section>
+
+  <div class="sticky top-0 z-30 bg-slate-50/95 backdrop-blur py-3 mb-4 border-b border-slate-200">
+    <div id="progressStatus" class="text-center text-xs font-bold text-slate-500 mb-2">目前進行：步驟 1｜畫圖找三角形</div>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
+      <div class="pill active" id="p1">① 畫圖找三角形</div>
+      <div class="pill" id="p2">② 算面積：底和高</div>
+      <div class="pill" id="p3">③ 和 x 軸圍成</div>
+      <div class="pill" id="p4">④ 試試看</div>
+    </div>
+  </div>
+
+  <!-- 步驟 1 -->
+  <section id="step1" class="bg-white rounded-xl shadow-md p-6 border border-emerald-200 mb-6">
+    <h2 class="font-bold text-lg text-emerald-700 mb-3">🚩 步驟 1　畫出兩條直線，找出三角形的頂點</h2>
+    <div id="links1" class="p-3 bg-slate-50 rounded-lg border text-xs mb-4 space-y-1"></div>
+    <div class="p-4 rounded-lg note-info text-sm mb-4">
+      <b>問題：</b>聯立方程式 $x+y=5$、$x-y=1$ 的兩條直線，和 $y$ 軸圍成一個三角形。這個三角形的面積是多少？<br>
+      <b>第一步：</b>先找出三角形的三個頂點。每條直線，先自己找出兩個點、把直線畫出來；兩條直線的交點，要解聯立方程式算出來。
+    </div>
+    <div class="bg-slate-50 p-5 rounded-xl border mb-4">
+      <h4 class="font-bold text-sm mb-1">🛠️ 動手做：畫直線，找頂點</h4>
+      <div id="sys1" class="sysbox mb-3"></div>
+      <div id="s1-parts" class="flex flex-wrap gap-2 mb-3"></div>
+      <div class="grid md:grid-cols-2 gap-4 items-start">
+        <div class="planebox" id="plane1"></div>
+        <div>
+          <div id="s1-task">
+            <div id="s1-ttl" class="text-sm font-bold mb-1"></div>
+            <input type="range" id="s1-t" min="-6" max="6" step="1" value="0" aria-label="拖動點的位置" oninput="renderS1Task()">
+            <div id="s1-panel" class="mt-2 p-3 bg-white border rounded-lg text-sm"></div>
+            <div class="mt-2"><button id="s1-next" class="btn-green hidden" aria-label="記下這個點" onclick="nextS1Task()">記下這個點</button></div>
+          </div>
+          <div id="s1-play" class="hidden">
+            <div id="lines1"></div>
+            <div class="flex flex-wrap items-center gap-2 mt-3" id="ctl1"></div>
+          </div>
+          <div class="mt-3"><button class="btn-ghost" aria-label="重新開始" onclick="initS1()">重新開始</button></div>
+        </div>
+      </div>
+    </div>
+    <div id="q1Wrap" class="hidden"><div id="q1"></div></div>
+    <div id="sum1" class="hidden mt-4 p-4 rounded-lg note-ok text-sm">
+      <div class="mb-1">📌 整理一下：畫圖找三角形</div>
+      <ul class="list-disc pl-6 space-y-1">
+        <li>要找直線和 $y$ 軸的交點，就令 $x=0$；要找和 $x$ 軸的交點，就令 $y=0$。</li>
+        <li>三角形的三個頂點：兩條直線和 $y$ 軸的兩個交點，以及兩條直線的交點。</li>
+      </ul>
+    </div>
+    <div id="done1" class="hidden mt-4"><button class="btn-main" aria-label="步驟 1 完成" onclick="completeStep(1)">步驟 1 完成</button></div>
+  </section>
+
+  <!-- 步驟 2 -->
+  <section id="step2" class="hidden bg-white rounded-xl shadow-md p-6 border border-emerald-200 mb-6">
+    <h2 class="font-bold text-lg text-emerald-700 mb-3">🚩 步驟 2　算面積：先找底，再找高</h2>
+    <div class="p-4 rounded-lg note-info text-sm mb-4">
+      <b>先觀察：</b>三角形有一邊剛好在 $y$ 軸上，那一邊就當作底。高要從哪裡量？按「下一步」看看。
+    </div>
+    <div class="bg-slate-50 p-5 rounded-xl border mb-4">
+      <h4 class="font-bold text-sm mb-1">🛠️ 動手做：算出面積</h4>
+      <p class="text-xs text-slate-600 mb-3">按「下一步」。</p>
+      <div id="tool-s2"></div>
+    </div>
+    <div id="q2aWrap" class="hidden"><div id="q2a"></div></div>
+    <div id="q2bWrap" class="hidden mt-4"><div id="q2b"></div></div>
+    <div id="sum2" class="hidden mt-4 p-4 rounded-lg note-ok text-sm">
+      <div class="mb-1">📌 整理一下：算面積</div>
+      <ul class="list-disc pl-6 space-y-1">
+        <li>底：在 $y$ 軸上的那一邊，長度是兩個頂點之間的<b>距離</b>，也就是兩個 $y$ 座標相減，再取<b>絕對值</b>（距離不會是負的）。</li>
+        <li>高：第三個頂點到 $y$ 軸的距離，就是它的 $x$ 座標。</li>
+        <li>面積 $=$ 底 $\times$ 高 $\div\,2$。</li>
+      </ul>
+    </div>
+    <div id="done2" class="hidden mt-4"><button class="btn-main" aria-label="步驟 2 完成" onclick="completeStep(2)">步驟 2 完成</button></div>
+  </section>
+
+  <!-- 步驟 3 -->
+  <section id="step3" class="hidden bg-white rounded-xl shadow-md p-6 border border-emerald-200 mb-6">
+    <h2 class="font-bold text-lg text-emerald-700 mb-3">🚩 步驟 3　三角形也可以和 $x$ 軸圍成</h2>
+    <div class="p-4 rounded-lg note-info text-sm mb-4">
+      <b>先觀察：</b>如果是和 $x$ 軸圍成三角形，底在 $x$ 軸上，高要看哪一個座標？交點在 $x$ 軸下方的時候，高又是多少？
+    </div>
+    <div class="bg-slate-50 p-5 rounded-xl border mb-4">
+      <h4 class="font-bold text-sm mb-1">🛠️ 動手做：切換兩個例子</h4>
+      <p class="text-xs text-slate-600 mb-3">先選一個例子，再按「下一步」。</p>
+      <div id="tool-s3"></div>
+    </div>
+    <div id="q3aWrap" class="hidden"><div id="q3a"></div></div>
+    <div id="q3bWrap" class="hidden mt-4"><div id="q3b"></div></div>
+    <div id="sum3" class="hidden mt-4 p-4 rounded-lg note-ok text-sm">
+      <div class="mb-1">📌 整理一下：和 $x$ 軸圍成的三角形</div>
+      <ul class="list-disc pl-6 space-y-1">
+        <li>底在 $x$ 軸上：令 $y=0$ 找兩個頂點，長度是兩個頂點之間的<b>距離</b>，也就是兩個 $x$ 座標相減，再取<b>絕對值</b>。</li>
+        <li>高是交點到 $x$ 軸的距離，也就是交點的 $y$ 座標<b>不看正負</b>（距離不會是負的）。</li>
+      </ul>
+    </div>
+    <div id="done3" class="hidden mt-4"><button class="btn-main" aria-label="步驟 3 完成" onclick="completeStep(3)">步驟 3 完成</button></div>
+  </section>
+
+  <!-- 步驟 4 -->
+  <section id="step4" class="hidden bg-white rounded-xl shadow-md p-6 border border-emerald-200 mb-6">
+    <h2 class="font-bold text-lg text-emerald-700 mb-3">🚩 步驟 4　試試看：把求面積的過程補完整</h2>
+    <div class="p-4 rounded-lg note-info text-sm mb-4">
+      <b>怎麼做：</b>把下面的空格補完整。把<b>答案積木</b>（電腦在右邊、手機在上方，捲動時會跟著你）<b>拖</b>到空格裡，或先<b>點</b>一個積木、再點空格（手機用點的）。放對的會變綠色，放錯的會有提示。
+    </div>
+    <div class="bg-slate-50 p-5 rounded-xl border mb-4">
+      <h4 class="font-bold text-sm mb-1">✏️ 求兩條直線和 $y$ 軸圍成的三角形面積</h4>
+      <div class="grid md:grid-cols-2 gap-4 items-center mb-3">
+        <div id="sys4" class="sysbox"></div>
+        <div class="planebox" id="plane4"></div>
+      </div>
+      <div class="grid md:grid-cols-[1fr_200px] gap-4">
+        <div id="bankwrap4" class="sticky top-36 md:top-28 z-20 self-start md:col-start-2 md:row-start-1 bg-white border border-slate-300 rounded-xl shadow-md p-3">
+          <div class="text-xs font-bold text-slate-700 mb-1">答案積木</div>
+          <div class="text-xs text-slate-500 mb-1">拖到空格裡，或先點積木再點空格（可以重複使用）</div>
+          <div id="bank4"></div>
+        </div>
+        <div class="md:col-start-1 md:row-start-1">
+          <div id="solve4"></div>
+          <div id="hint4" class="fb warn"></div>
+          <div class="mt-3 flex flex-wrap items-center gap-2"><button class="btn-ghost" aria-label="重新開始" onclick="reset4()">重新開始</button><span id="prog4" class="text-xs text-slate-500"></span></div>
+        </div>
+      </div>
+    </div>
+    <div id="win4" class="hidden mt-4 p-4 rounded-lg note-ok text-sm">
+      ✅ 你完成了！底 $=|6-2|=4$，高 $=2$，面積 $=4\times2\div2=4$。<br>📌 別忘了：兩條直線的交點，就是聯立方程式的解，要用<b>加減消去法</b>（或代入消去法）算出來。
+    </div>
+    <div id="done4" class="hidden mt-4"><button class="btn-green" aria-label="完成整題" onclick="completeStep(4)">完成整題</button></div>
+    <div id="finalMsg" class="hidden mt-4 p-4 rounded-lg note-ok text-sm font-bold">🎉 四個步驟都完成了！你已經會：令 $x=0$ 或 $y=0$ 找直線和坐標軸的交點，畫出直線、找出三角形的三個頂點，再用「底 $\times$ 高 $\div\,2$」算面積。底是兩個頂點之間的距離（兩個座標相減，再取絕對值），高是交點到那條軸的距離。</div>
+  </section>
+
+  <footer class="text-center text-xs text-slate-400 mt-8">互動式學習講義　二元一次聯立方程式的圖形應用</footer>
+</div>
+
+<script>
+const R = String.raw;
+const katexConfig = {
+  delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],
+  ignoredClasses:['no-katex'], throwOnError:false, strict:'ignore'
+};
+function typeset(el){ if(window.renderMathInElement){ renderMathInElement(el || document.body, katexConfig); } }
+function $id(i){ return document.getElementById(i); }
+const BLUE = '#2563eb', ORANGE = '#ea580c', GREEN = '#16a34a', RED = '#dc2626';
+const sys = (e1, e2) => R`$$\left\{\begin{array}{ll}${e1}&\text{\textcircled{1}}\\[6pt]${e2}&\text{\textcircled{2}}\end{array}\right.$$`;
+
+/* ========== 均一連結 ========== */
+const U = 'https://www.junyiacademy.org';
+function renderLinks(){
+  $id('links1').innerHTML = `<div class="font-bold">📚 想先複習的話</div><div>看影片：<a href="https://www.youtube.com/watch?v=e4ERU2DquJo" target="_blank" rel="noopener" aria-label="影片：圖形的應用" class="text-blue-600 underline">圖形的應用：兩直線與坐標軸圍成的三角形</a></div>`;
+}
+
+/* ========== 座標平面（−6 到 6） ========== */
+const GX = x => 180 + 26 * x, GY = y => 180 - 26 * y, M = 6;
+function lineEnds(a, b, c){
+  const pts = [];
+  if(b !== 0){ for(const x of [-M, M]){ const y = (c - a * x) / b; if(Math.abs(y) <= M + 1e-9){ pts.push([x, y]); } } }
+  if(a !== 0){ for(const y of [-M, M]){ const x = (c - b * y) / a; if(Math.abs(x) <= M + 1e-9){ pts.push([x, y]); } } }
+  let best = null, bd = -1;
+  for(let i = 0; i < pts.length; i++){ for(let j = i + 1; j < pts.length; j++){
+    const d = Math.hypot(pts[i][0] - pts[j][0], pts[i][1] - pts[j][1]); if(d > bd){ bd = d; best = [pts[i], pts[j]]; } } }
+  return best;
+}
+const HALO = 'stroke="#fff" stroke-width="4" paint-order="stroke"';
+function planeSvg(o){
+  let s = `<svg viewBox="0 0 360 360" role="img" aria-label="座標平面">`;
+  for(let i = -M; i <= M; i++){
+    s += `<line x1="${GX(i)}" y1="${GY(-M)}" x2="${GX(i)}" y2="${GY(M)}" stroke="${i === 0 ? '#334155' : '#e2e8f0'}" stroke-width="${i === 0 ? 1.6 : 1}"/>`;
+    s += `<line x1="${GX(-M)}" y1="${GY(i)}" x2="${GX(M)}" y2="${GY(i)}" stroke="${i === 0 ? '#334155' : '#e2e8f0'}" stroke-width="${i === 0 ? 1.6 : 1}"/>`;
+    if(i !== 0){
+      s += `<text x="${GX(i)}" y="${GY(0) + 14}" font-size="11" text-anchor="middle" fill="#64748b" ${HALO}>${i < 0 ? '−' + (-i) : i}</text>`;
+      s += `<text x="${GX(0) - 5}" y="${GY(i) + 4}" font-size="11" text-anchor="end" fill="#64748b" ${HALO}>${i < 0 ? '−' + (-i) : i}</text>`;
+    }
+  }
+  s += `<text x="${GX(M) + 2}" y="${GY(0) - 5}" font-size="13" font-style="italic" text-anchor="end" fill="#334155">x</text><text x="${GX(0) + 6}" y="${GY(M) + 12}" font-size="13" font-style="italic" fill="#334155">y</text>`;
+  for(const P of (o.polys || [])){
+    s += `<polygon points="${P.pts.map(q => GX(q[0]) + ',' + GY(q[1])).join(' ')}" fill="${P.fill || 'rgba(250,204,21,.35)'}" stroke="none"/>`;
+  }
+  for(const L of (o.lines || [])){
+    const e = lineEnds(L.a, L.b, L.c); if(!e){ continue; }
+    s += `<line x1="${GX(e[0][0])}" y1="${GY(e[0][1])}" x2="${GX(e[1][0])}" y2="${GY(e[1][1])}" stroke="${L.color}" stroke-width="${L.w || 3}" stroke-linecap="round"/>`;
+    if(L.label){
+      const p = e[0][0] >= e[1][0] ? e[0] : e[1], px = GX(p[0]), py = GY(p[1]);
+      s += `<text x="${px + (px > 250 ? -6 : 6)}" y="${py + (py < 40 ? 16 : py > 320 ? -8 : -7)}" font-size="13" font-weight="700" text-anchor="${px > 250 ? 'end' : 'start'}" fill="${L.color}" ${HALO}>${L.label}</text>`;
+    }
+  }
+  for(const g of (o.segs || [])){
+    s += `<line x1="${GX(g.x1)}" y1="${GY(g.y1)}" x2="${GX(g.x2)}" y2="${GY(g.y2)}" stroke="${g.color}" stroke-width="${g.w || 5}" ${g.dash ? 'stroke-dasharray="6 4"' : ''} stroke-linecap="round" opacity=".9"/>`;
+    if(g.label){ s += `<text x="${(GX(g.x1) + GX(g.x2)) / 2 + (g.lx === undefined ? 8 : g.lx)}" y="${(GY(g.y1) + GY(g.y2)) / 2 + (g.ly === undefined ? 0 : g.ly)}" font-size="14" font-weight="700" fill="${g.color}" ${HALO}>${g.label}</text>`; }
+  }
+  for(const P of (o.pts || [])){
+    if(P.ring){ s += `<circle cx="${GX(P.x)}" cy="${GY(P.y)}" r="13" fill="none" stroke="${GREEN}" stroke-width="3"/>`; }
+    s += `<circle cx="${GX(P.x)}" cy="${GY(P.y)}" r="${P.r || 5.5}" fill="${P.color || RED}" stroke="#fff" stroke-width="1.5"/>`;
+    if(P.label){ s += `<text x="${GX(P.x) + (P.lx === undefined ? 9 : P.lx)}" y="${GY(P.y) + (P.ly === undefined ? -9 : P.ly)}" font-size="13" font-weight="700" fill="#1e293b" ${HALO}>${P.label}</text>`; }
+  }
+  return s + `</svg>`;
+}
+const LA = (a, b, c, color, label) => ({a, b, c, color, label});
+const PT = (x, y, label, lx, ly, ring) => ({x, y, label, lx, ly, ring});
+
+/* ========== 通用播放器（一行一行出現，每按一次平面圖跟著更新） ========== */
+const players = {};
+function setPlayer(n, lines, opt){
+  players[n] = Object.assign({lines, idx:0}, opt || {});
+  $id('lines' + n).innerHTML = lines.map((l,i) => `<div class="op-line ${l.cls}" id="l${n}_${i}">${l.html}</div>`).join('');
+  renderControls(n); typeset($id('lines' + n));
+  if(players[n].onStep){ players[n].onStep(0); }
+}
+function renderControls(n){
+  const p = players[n], atEnd = p.idx >= p.lines.length;
+  $id('ctl' + n).innerHTML = (!atEnd ? `<button class="btn-main" aria-label="下一步" onclick="nextLine(${n})">下一步</button>` : `<span class="text-xs text-slate-500">${p.endHint}</span>`)
+    + `<button class="btn-ghost" aria-label="重新播放" onclick="resetPlayer(${n})">重新播放</button>`;
+}
+function nextLine(n){
+  const p = players[n];
+  if(p.idx < p.lines.length){
+    const el = $id(`l${n}_${p.idx}`); el.classList.add('show');
+    el.scrollIntoView({behavior:'smooth', block:'nearest'});
+    p.idx++;
+    if(p.onStep){ p.onStep(p.idx); }
+  }
+  renderControls(n);
+}
+function resetPlayer(n){
+  players[n].idx = 0;
+  document.querySelectorAll(`#lines${n} .op-line`).forEach(e => e.classList.remove('show'));
+  renderControls(n);
+  if(players[n].onStep){ players[n].onStep(0); }
+}
+const tg = (t, html) => `<span class="optag">${t}</span>${html}`;
+
+/* ========== 步驟 1、2、3 的示範：每個例子有 plane(k)（k = 已經出現幾行） ========== */
+const V = (x, y, lx, ly, ring) => PT(x, y, `(${x < 0 ? '−' + (-x) : x}, ${y < 0 ? '−' + (-y) : y})`, lx, ly, ring);
+const L1 = LA(1, 1, 5, BLUE, '① x+y=5'), L2 = LA(1, -1, 1, ORANGE, '② x−y=1');
+const TRI1 = [[0, 5], [0, -1], [3, 2]];
+const EXS = {
+  2:[{name:'算面積', e1:'x+y=5', e2:'x-y=1',
+    plane:k => planeSvg({
+      lines:[L1, L2], polys:[{pts:TRI1, fill: k >= 3 ? 'rgba(34,197,94,.3)' : 'rgba(250,204,21,.3)'}],
+      segs:[...(k >= 1 ? [{x1:0, y1:-1, x2:0, y2:5, color:RED, w:6, label:'底 = 6', lx:-84, ly:0}] : []), ...(k >= 2 ? [{x1:0, y1:2, x2:3, y2:2, color:GREEN, w:3.5, dash:true, label:'高 = 3', lx:-22, ly:-8}] : [])],
+      pts:[V(0, 5, 9, -6), V(0, -1, 9, 16), V(3, 2, 12, 16)]}),
+    lines:[
+     {cls:'focus', html:tg('第 1 步：底', R`有兩個頂點 $(0,5)$、$(0,-1)$ 都在 $y$ 軸上，這一邊當作底。<br>底 $=|5-(-1)|=6$（底是兩點之間的距離，兩個 $y$ 座標相減，再取絕對值）。`)},
+     {cls:'', html:tg('第 2 步：高', R`第三個頂點是 $(3,2)$。高就是它到 $y$ 軸的距離，橫著數 $3$ 格，也就是它的 $x$ 座標 $3$。<br>高 $=3$。`)},
+     {cls:'success', html:tg('第 3 步：面積', R`$$\text{面積}=\text{底}\times\text{高}\div2=6\times3\div2=9$$`)}]}],
+  3:[{name:'底在 x 軸上', e1:'x+y=3', e2:'x-y=-1',
+    plane:k => {
+      const A = LA(1, 1, 3, BLUE, '① x+y=3'), B = LA(1, -1, -1, ORANGE, '② x−y=−1');
+      return planeSvg({
+        lines:[A, B], polys:k >= 2 ? [{pts:[[3, 0], [-1, 0], [1, 2]], fill: k >= 3 ? 'rgba(34,197,94,.3)' : 'rgba(250,204,21,.3)'}] : [],
+        segs:[...(k >= 3 ? [{x1:-1, y1:0, x2:3, y2:0, color:RED, w:6, label:'底 = 4', lx:-20, ly:30}, {x1:1, y1:2, x2:1, y2:0, color:GREEN, w:3.5, dash:true, label:'高 = 2', lx:6, ly:0}] : [])],
+        pts:[...(k >= 1 ? [V(3, 0, 6, 18), V(-1, 0, -10, 18)] : []), ...(k >= 2 ? [V(1, 2, 10, -8)] : [])]});},
+    lines:[
+     {cls:'focus', html:tg('第 1 步：和 $x$ 軸的兩個交點：令 $y=0$', R`① $x+0=3$，$x=3$，得到 $(3,0)$。<br>② $x-0=-1$，$x=-1$，得到 $(-1,0)$。`)},
+     {cls:'', html:tg('第 2 步：用加減消去法求兩條直線的交點', R`① 加 ②：$2x=2$，$x=1$，代回 ①：$1+y=3$，$y=2$，交點是 $(1,2)$。<br>三個頂點：$(3,0)$、$(-1,0)$、$(1,2)$。`)},
+     {cls:'', html:tg('第 3 步：底在 $x$ 軸上，高要看交點的 $y$ 座標', R`底 $=|3-(-1)|=4$（兩個 $x$ 座標相減，再取絕對值）。<br>高 $=$ 交點到 $x$ 軸的距離 $=2$。`)},
+     {cls:'success', html:tg('第 4 步：面積', R`$$4\times2\div2=4$$`)}]},
+   {name:'交點在 x 軸下方', e1:'x-y=4', e2:'x+y=2',
+    plane:k => {
+      const A = LA(1, -1, 4, BLUE, '① x−y=4'), B = LA(1, 1, 2, ORANGE, '② x+y=2');
+      return planeSvg({
+        lines:[A, B], polys:k >= 2 ? [{pts:[[4, 0], [2, 0], [3, -1]], fill: k >= 3 ? 'rgba(34,197,94,.3)' : 'rgba(250,204,21,.3)'}] : [],
+        segs:[...(k >= 3 ? [{x1:2, y1:0, x2:4, y2:0, color:RED, w:6, label:'底 = 2', lx:-20, ly:-12}, {x1:3, y1:-1, x2:3, y2:0, color:GREEN, w:3.5, dash:true, label:'高 = 1', lx:8, ly:0}] : [])],
+        pts:[...(k >= 1 ? [V(4, 0, 6, -10), V(2, 0, -26, -10)] : []), ...(k >= 2 ? [V(3, -1, 10, 16)] : [])]});},
+    lines:[
+     {cls:'focus', html:tg('第 1 步：和 $x$ 軸的兩個交點：令 $y=0$', R`① $x-0=4$，$x=4$，得到 $(4,0)$。<br>② $x+0=2$，$x=2$，得到 $(2,0)$。`)},
+     {cls:'', html:tg('第 2 步：用加減消去法求兩條直線的交點', R`① 加 ②：$2x=6$，$x=3$，代回 ②：$3+y=2$，$y=-1$，交點是 $(3,-1)$。它在 $x$ 軸的<b>下方</b>。`)},
+     {cls:'', html:tg('第 3 步：底和高', R`底 $=|4-2|=2$。<br>高 $=$ 交點到 $x$ 軸的<b>距離</b>。$y$ 座標是 $-1$，但距離不會是負的，所以高 $=1$。`)},
+     {cls:'success', html:tg('第 4 步：面積', R`$$2\times1\div2=1$$`)}]}]
+};
+function toolHTML(n){
+  const exs = EXS[n];
+  const tog = exs.length > 1 ? `<div class="flex flex-wrap items-center gap-2 mb-3"><span class="text-xs">選一個例子：</span>`
+    + exs.map((e,i) => `<button id="ex${n}-${i}" class="btn-ghost${i === 0 ? ' sel' : ''}" aria-label="例子${'一二'[i]}" onclick="loadEx(${n},${i})">例子 ${'①②'[i]}</button>`).join('') + `</div>` : '';
+  return `${tog}<div class="grid md:grid-cols-2 gap-4 items-start"><div><div id="sys${n}" class="sysbox mb-2"></div><div id="lines${n}"></div><div class="flex flex-wrap items-center gap-2 mt-3" id="ctl${n}"></div></div><div class="planebox" id="plane${n}"></div></div>`;
+}
+
+/* ========== 步驟 1：自己拉點畫線，交點用加減消去法算 ========== */
+const E1 = [{a:1, b:1, c:5, col:BLUE, lab:'① x+y=5', nm:'①', f:(x, y) => `x+y`},
+            {a:1, b:-1, c:1, col:ORANGE, lab:'② x−y=1', nm:'②', f:(x, y) => `x-y`}];
+const TASKS = [{e:0, ax:'y'}, {e:0, ax:'x'}, {e:1, ax:'y'}, {e:1, ax:'x'}];
+const PLB = {'0,5':[9, -6], '5,0':[-22, 20], '0,-1':[9, 16], '1,0':[6, 18]};
+let s1 = {task:0, done:[]};
+const par = n => n < 0 ? `(${n})` : `${n}`;
+function s1Plane(k){
+  const lines = [], pts = [];
+  if(s1.done.length >= 2){ lines.push(LA(E1[0].a, E1[0].b, E1[0].c, BLUE, E1[0].lab)); }
+  if(s1.done.length >= 4){ lines.push(LA(E1[1].a, E1[1].b, E1[1].c, ORANGE, E1[1].lab)); }
+  for(const q of s1.done){ const o = PLB[q.join(',')] || [9, -9]; pts.push(V(q[0], q[1], o[0], o[1], k >= 2 && q[0] === 0)); }
+  if(s1.task < 4){
+    const t = +$id('s1-t').value, T = TASKS[s1.task], q = T.ax === 'y' ? [0, t] : [t, 0];
+    pts.push({x:q[0], y:q[1], color:'#94a3b8', r:6.5, label:`(${q[0] < 0 ? '−' + (-q[0]) : q[0]}, ${q[1] < 0 ? '−' + (-q[1]) : q[1]})`, lx:10, ly:q[1] > 0 ? -10 : 18});
+  }
+  if(k >= 2 && k <= 4){ pts.push(PT(3, 2, '第三個頂點', 12, -8, true)); }
+  if(k >= 5){ pts.push(V(3, 2, 12, -8, true)); }
+  return planeSvg({lines, pts, polys:k >= 1 ? [{pts:TRI1}] : []});
+}
+const PARTS1 = ['① 畫第一條線', '② 畫第二條線', '③ 找交點'];
+function renderParts1(cur){
+  $id('s1-parts').innerHTML = PARTS1.map((t, i) => `<span class="partpill ${i < cur ? 'done' : (i === cur ? 'on' : '')}">${i < cur ? '✓ ' : ''}${t}</span>`).join('');
+}
+function renderS1Task(){
+  const T = TASKS[s1.task], e = E1[T.e], t = +$id('s1-t').value, x = T.ax === 'y' ? 0 : t, y = T.ax === 'y' ? t : 0, v = e.a * x + e.b * y, hit = (v === e.c);
+  $id('plane1').innerHTML = s1Plane(-1);
+  const p = $id('s1-panel');
+  p.innerHTML = R`點 $(${x},${y})$，代入 ${e.nm} 式 $${e.f()}$：$${par(x)}${e.b < 0 ? '-' : '+'}${par(y)}=${v}$<br>` +
+    (hit ? R`<b class="text-green-700">✅ 等於 $${e.c}$，等號成立，這個點在直線 ${e.nm} 上！</b>` : R`<span class="text-slate-500">${v > e.c ? '比' : '比'} $${e.c}$ ${v > e.c ? '大' : '小'}，等號不成立，再拉拉看。</span>`);
+  typeset(p);
+  $id('s1-next').classList.toggle('hidden', !hit);
+}
+function setTask1(){
+  const T = TASKS[s1.task], e = E1[T.e];
+  $id('s1-t').value = 0; renderParts1(Math.floor(s1.task / 2));
+  $id('s1-ttl').innerHTML = `畫${s1.task < 2 ? '第一' : '第二'}條線（${e.nm} 式）：先找第 ${s1.task % 2 + 1} 個點。` + (s1.task % 2 === 0 ? R`令 $x=0$，點在 $y$ 軸上。` : R`令 $y=0$，點在 $x$ 軸上。`) + '拖動滑桿，讓點剛好使等號成立。';
+  typeset($id('s1-ttl')); renderS1Task();
+}
+function nextS1Task(){
+  const T = TASKS[s1.task], t = +$id('s1-t').value;
+  s1.done.push(T.ax === 'y' ? [0, t] : [t, 0]); s1.task++;
+  if(s1.task < 4){ setTask1(); return; }
+  $id('s1-task').classList.add('hidden'); $id('s1-play').classList.remove('hidden'); renderParts1(2);
+  setPlayer(1, STAGES1, {endHint:'接著回答下面的問題。', onStep:k => {
+    $id('plane1').innerHTML = s1Plane(k);
+    if(k === STAGES1.length){ const w = $id('q1Wrap'); if(w.classList.contains('hidden')){ w.classList.remove('hidden'); typeset(w); } }
+  }});
+}
+const STAGES1 = [
+  {cls:'focus', html:tg('先看圖：我們要找的三角形', R`兩條直線和 $y$ 軸圍成了一個三角形（圖中亮起來的部分），我們要找的就是它的三個頂點。`)},
+  {cls:'', html:tg('把三個頂點圈出來', R`由圖可知，三角形的<b>兩個頂點</b>，分別是這兩條直線和 $y$ 軸的交點（就是剛剛找到的 $(0,5)$、$(0,-1)$），而<b>第三個頂點</b>，就是兩條直線的交點。`)},
+  {cls:'', html:tg('接著找第三個頂點：兩線交點', R`兩條直線的交點，就是這兩個方程式的解，所以我們可以<b>解聯立方程式</b>來找交點。`)},
+  {cls:'', html:tg('第 1 步：① + ②，消去 $y$', R`$$(x+y)+(x-y)=5+1\quad\Rightarrow\quad 2x=6\quad\Rightarrow\quad x=3$$`)},
+  {cls:'', html:tg('第 2 步：把 $x=3$ 代回 ① 式，求 $y$', R`$$3+y=5\quad\Rightarrow\quad y=2$$`)},
+  {cls:'success', html:tg('第 3 步：找出三角形', R`交點是 $(3,2)$。兩條直線和 $y$ 軸圍成的三角形，三個頂點是 $(0,5)$、$(0,-1)$、$(3,2)$。`)}
+];
+function initS1(){
+  s1 = {task:0, done:[]};
+  $id('sys1').innerHTML = sys('x+y=5', 'x-y=1'); typeset($id('sys1'));
+  $id('s1-task').classList.remove('hidden'); $id('s1-play').classList.add('hidden');
+  ['q1Wrap'].forEach(i => $id(i).classList.add('hidden'));
+  setTask1();
+}
+const GATE = {1:'q1Wrap', 2:'q2aWrap', 3:'q3aWrap'};
+function loadEx(n, i){
+  const exs = EXS[n], ex = exs[i];
+  exs.forEach((e,k) => { const b = $id(`ex${n}-${k}`); if(b){ b.className = 'btn-ghost' + (k === i ? ' sel' : ''); } });
+  const sy = $id('sys' + n); sy.innerHTML = sys(ex.e1, ex.e2); typeset(sy);
+  setPlayer(n, ex.lines, {endHint:'接著回答下面的問題。', onStep:k => {
+    $id('plane' + n).innerHTML = ex.plane(k);
+    if(k === ex.lines.length){ const w = $id(GATE[n]); if(w.classList.contains('hidden')){ w.classList.remove('hidden'); typeset(w); } }
+  }});
+}
+
+/* ========== 小題 ========== */
+const Q2FIG = () => `<div class="planebox" style="max-width:300px;margin:.5rem 0">${planeSvg({
+  lines:[LA(1, 1, 6, BLUE, '① x+y=6'), LA(1, -1, 2, ORANGE, '② x−y=2')], polys:[{pts:[[0, 6], [0, -2], [4, 2]]}],
+  pts:[V(0, 6, 9, 14), V(0, -2, 9, 16), V(4, 2, 12, -8)]})}</div>`;
+const Q3FIG = () => `<div class="planebox" style="max-width:300px;margin:.5rem 0">${planeSvg({
+  lines:[LA(2, 1, 6, BLUE, '① 2x+y=6'), LA(1, -1, -3, ORANGE, '② x−y=−3')], polys:[{pts:[[3, 0], [-3, 0], [1, 4]]}],
+  pts:[V(3, 0, 6, 18), V(-3, 0, -34, 18), V(1, 4, 10, -8)]})}</div>`;
+const QS = {
+  '1':{stem:R`在步驟 1 的圖裡，聯立方程式 $x+y=5$、$x-y=1$ 的兩條直線和 $y$ 軸圍成的三角形，三個頂點是哪一組？`, correct:0, opts:[
+     {t:R`$(0,5)$、$(0,-1)$、$(3,2)$`, fb:R`對！兩個在 $y$ 軸上的點是令 $x=0$ 找到的 $(0,5)$ 和 $(0,-1)$，第三個頂點是兩條直線的交點 $(3,2)$。`},
+     {t:R`$(0,5)$、$(5,0)$、$(1,0)$`, fb:R`$(5,0)$ 和 $(1,0)$ 是在 $x$ 軸上的點（令 $y=0$）。這題是和 $y$ 軸圍成的三角形，要令 $x=0$。`},
+     {t:R`$(0,5)$、$(0,1)$、$(3,2)$`, fb:R`② 令 $x=0$：$0-y=1$，$y=-1$，不是 $1$。注意 $-y=1$ 要兩邊同乘 $-1$。`}]},
+  '2a':{stem:R`兩條直線 $x+y=6$、$x-y=2$ 和 $y$ 軸圍成三角形（如圖），頂點是 $(0,6)$、$(0,-2)$、$(4,2)$。底在 $y$ 軸上，底的長度是多少？`, fig:Q2FIG, correct:1, opts:[
+     {t:R`$4$`, fb:R`$6-2=4$ 是把 $-2$ 當成 $2$ 了。$(0,-2)$ 在原點下方，要算 $6-(-2)$。`},
+     {t:R`$8$`, fb:R`對！底 $=|6-(-2)|=8$。`},
+     {t:R`$6$`, fb:R`$6$ 只是上面那個頂點到原點的長度，底是兩個頂點之間的距離：$|6-(-2)|=8$。`}]},
+  '2b':{stem:R`接著，高是交點 $(4,2)$ 到 $y$ 軸的距離，三角形的面積是多少？`, correct:0, opts:[
+     {t:R`$16$`, fb:R`對！高 $=4$（交點的 $x$ 座標），面積 $=8\times4\div2=16$。`},
+     {t:R`$32$`, fb:R`$8\times4=32$ 是長方形的面積，三角形要再除以 $2$。`},
+     {t:R`$8$`, fb:R`$8$ 是底的長度。面積還要乘高、再除以 $2$：$8\times4\div2=16$。`}]},
+  '3a':{stem:R`兩條直線 $2x+y=6$、$x-y=-3$ 和 $x$ 軸圍成三角形（如圖），令 $y=0$ 得到 $x$ 軸上的頂點 $(3,0)$ 和 $(-3,0)$。底的長度是多少？`, fig:Q3FIG, correct:0, opts:[
+     {t:R`$6$`, fb:R`對！底 $=|3-(-3)|=6$。`},
+     {t:R`$-6$`, fb:R`$(-3)-3=-6$ 是負的，但長度不會是負的，要取<b>絕對值</b>：$|3-(-3)|=6$。`},
+     {t:R`$3$`, fb:R`$3$ 只是右邊的頂點到原點的長度。底要從 $-3$ 量到 $3$，是 $6$。`}]},
+  '3b':{stem:R`交點是 $(1,4)$，高是交點到 $x$ 軸的距離，三角形的面積是多少？`, correct:1, opts:[
+     {t:R`$24$`, fb:R`$6\times4=24$ 是長方形的面積，三角形要再除以 $2$。`},
+     {t:R`$12$`, fb:R`對！高 $=4$（交點的 $y$ 座標），面積 $=6\times4\div2=12$。`},
+     {t:R`$8$`, fb:R`高要用交點的 $y$ 座標 $4$，不是 $x$ 座標 $1$ 或其他數字。面積 $=6\times4\div2=12$。`}]}
+};
+function renderQ(key){
+  const q = QS[key], L = ['$(\\mathrm{A})$','$(\\mathrm{B})$','$(\\mathrm{C})$'];
+  $id('q' + key).innerHTML = `<div class="text-sm mb-2">${q.stem}</div>${q.fig ? q.fig() : ''}
+    <div class="grid gap-2" id="c${key}">${q.opts.map((o,i) => `<button class="opt-btn" aria-label="選項${'ABC'[i]}" onclick="answer('${key}',${i},this)"><span class="opt-lab">${L[i]}</span>${o.t}</button>`).join('')}</div>
+    <div class="fb" id="fb${key}"></div>`;
+  typeset($id('q' + key));
+}
+function answer(key, i, btn){
+  const q = QS[key], ok = (i === q.correct), fb = $id('fb' + key);
+  document.querySelectorAll(`#c${key} .opt-btn`).forEach(b => b.classList.remove('ok','bad'));
+  btn.classList.add(ok ? 'ok' : 'bad');
+  fb.className = 'fb show ' + (ok ? 'good' : 'warn');
+  fb.innerHTML = (ok ? '✅ ' : '🤔 ') + q.opts[i].fb; typeset(fb);
+  if(!ok){ return; }
+  if(key === '2a' || key === '3a'){ const w = $id('q' + key[0] + 'bWrap'); w.classList.remove('hidden'); typeset(w); return; }
+  const n = key[0];
+  const sm = $id('sum' + n); sm.classList.remove('hidden'); typeset(sm);
+  $id('done' + n).classList.remove('hidden');
+}
+
+/* ========== 步驟 4：挖空格 + 拖拉 ========== */
+const CHIPS = [{v:'2'}, {v:'4'}, {v:'6'}, {v:'8'}, {v:'12'}];
+const ANS4 = {b1:'6', b2:'2', b3:'4', b4:'2', b5:'4'};
+const HINT4 = {
+  b1:{'2':R`$2$ 是 ② 的結果。① $x+y=6$ 令 $x=0$：$y=6$。`, _:R`① $x+y=6$，令 $x=0$：$0+y=6$，$y=6$。`},
+  b2:{'6':R`$6$ 是 ① 的結果。② $x-y=-2$ 令 $x=0$：$-y=-2$，$y=2$。`, _:R`② $x-y=-2$，令 $x=0$：$-y=-2$，兩邊同乘 $-1$：$y=2$。`},
+  b3:{'8':R`底是兩個頂點之間的距離，兩個 $y$ 座標<b>相減</b>再取絕對值：$|6-2|=4$，不是相加。`, '2':R`底是兩個頂點之間的距離：$|6-2|=4$。`, _:R`底 $=|6-2|=4$（兩個 $y$ 座標相減，再取絕對值）。`},
+  b4:{'4':R`$4$ 是交點的 $y$ 座標。高是到 $y$ 軸的距離，要看 $x$ 座標 $2$。`, _:R`高是交點 $(2,4)$ 到 $y$ 軸的距離，看 $x$ 座標：$2$。`},
+  b5:{'8':R`$4\times2=8$ 之後，三角形還要再除以 $2$：$8\div2=4$。`, _:R`面積 $=4\times2\div2=4$。`}
+};
+const fillB = id => `<span class="fillbox" id="fb_${id}" data-b="${id}" role="button" tabindex="0" aria-label="空格 ${id.slice(1)}"></span>`;
+const LINES4 = [
+  tg('第 1 步：找出和 $y$ 軸的兩個交點（令 $x=0$）', R`① 得到 $(0,$${fillB('b1')}$)$，② 得到 $(0,$${fillB('b2')}$)$`),
+  tg('第 2 步：底在 $y$ 軸上，兩個 $y$ 座標相減取絕對值', R`底 $=|6-2|=$${fillB('b3')}`),
+  tg('第 3 步：高是交點 $(2,4)$ 到 $y$ 軸的距離（交點用加減消去法算過了）', R`高 $=$${fillB('b4')}`),
+  tg('第 4 步：面積', R`面積 $=$ 底 $\times$ 高 $\div\,2=4\times2\div2=$${fillB('b5')}`)
+];
+let sel4 = null, drag4 = null; const filled4 = new Set();
+function init4(){
+  $id('sys4').innerHTML = sys('x+y=6','x-y=-2');
+  $id('plane4').innerHTML = planeSvg({lines:[LA(1, 1, 6, BLUE, '① x+y=6'), LA(1, -1, -2, ORANGE, '② x−y=−2')], polys:[{pts:[[0, 6], [0, 2], [2, 4]]}], pts:[V(2, 4, 12, -8)]});
+  $id('solve4').innerHTML = LINES4.map(h => `<div class="op-line show" style="text-align:center">${h}</div>`).join('');
+  $id('bank4').innerHTML = CHIPS.map((c,i) => `<span class="chipx" draggable="true" data-v="${c.v}" role="button" tabindex="0" aria-label="答案積木 ${i + 1}：${c.v}">$${c.v}$</span>`).join('');
+  document.querySelectorAll('#bank4 .chipx').forEach(ch => {
+    ch.addEventListener('dragstart', e => { drag4 = ch.dataset.v; try{ e.dataTransfer.setData('text/plain', drag4); }catch(_){} });
+    ch.addEventListener('dragend', () => { drag4 = null; });
+    ch.addEventListener('click', () => selectChip(ch.dataset.v));
+    ch.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); selectChip(ch.dataset.v); } });
+  });
+  document.querySelectorAll('#solve4 .fillbox').forEach(bx => {
+    bx.addEventListener('dragover', e => { e.preventDefault(); bx.classList.add('over'); });
+    bx.addEventListener('dragleave', () => bx.classList.remove('over'));
+    bx.addEventListener('drop', e => { e.preventDefault(); bx.classList.remove('over'); const v = drag4 || (e.dataTransfer && e.dataTransfer.getData('text/plain')); if(v){ placeChip(bx.dataset.b, v); } });
+    bx.addEventListener('click', () => { if(sel4){ placeChip(bx.dataset.b, sel4); } });
+    bx.addEventListener('keydown', e => { if((e.key === 'Enter' || e.key === ' ') && sel4){ e.preventDefault(); placeChip(bx.dataset.b, sel4); } });
+  });
+  typeset($id('step4'));
+  updateProg4();
+}
+function selectChip(v){
+  sel4 = (sel4 === v) ? null : v;
+  document.querySelectorAll('#bank4 .chipx').forEach(ch => ch.classList.toggle('sel', ch.dataset.v === sel4));
+}
+function updateProg4(){ $id('prog4').textContent = `已經填對 ${filled4.size} / ${Object.keys(ANS4).length} 格`; }
+function showHint4(html){ const h = $id('hint4'); if(!html){ h.classList.remove('show'); h.innerHTML = ''; return; } h.innerHTML = '🤔 ' + html; h.classList.add('show'); typeset(h); }
+function placeChip(bid, v){
+  const box = $id('fb_' + bid);
+  if(box.classList.contains('ok')){ return; }
+  if(v === ANS4[bid]){
+    box.classList.remove('bad'); box.classList.add('ok'); box.innerHTML = `$${v}$`; typeset(box);
+    filled4.add(bid); showHint4(''); updateProg4();
+    sel4 = null; document.querySelectorAll('#bank4 .chipx').forEach(ch => ch.classList.remove('sel'));
+    if(filled4.size === Object.keys(ANS4).length){
+      const w = $id('win4'); w.classList.remove('hidden'); typeset(w); $id('done4').classList.remove('hidden');
+    }
+  } else {
+    box.classList.add('bad'); setTimeout(() => box.classList.remove('bad'), 700);
+    const hh = HINT4[bid]; showHint4(hh[v] || hh._);
+  }
+}
+function reset4(){
+  filled4.clear(); sel4 = null; drag4 = null;
+  document.querySelectorAll('#solve4 .fillbox').forEach(b => { b.className = 'fillbox'; b.innerHTML = ''; });
+  document.querySelectorAll('#bank4 .chipx').forEach(ch => ch.classList.remove('sel'));
+  showHint4(''); updateProg4(); $id('win4').classList.add('hidden'); $id('done4').classList.add('hidden');
+}
+
+/* ========== 進度 ========== */
+const stepNames = ['','畫圖找三角形','算面積：底和高','和 x 軸圍成','試試看'];
+function completeStep(n){
+  $id('p' + n).className = 'pill done';
+  if(n < 4){
+    $id('p' + (n + 1)).className = 'pill active';
+    $id('progressStatus').textContent = `目前進行：步驟 ${n + 1}｜${stepNames[n + 1]}`;
+    const next = $id('step' + (n + 1)); next.classList.remove('hidden'); typeset(next);
+    setTimeout(() => next.scrollIntoView({behavior:'smooth', block:'start'}), 80);
+  } else {
+    $id('progressStatus').textContent = '四個步驟全部完成 ✓';
+    const m = $id('finalMsg'); m.classList.remove('hidden'); typeset(m);
+    m.scrollIntoView({behavior:'smooth', block:'center'});
+  }
+}
+
+window.addEventListener('load', () => {
+  renderLinks();
+  [2,3].forEach(n => { $id('tool-s' + n).innerHTML = toolHTML(n); loadEx(n, 0); });
+  initS1();
+  ['1','2a','2b','3a','3b'].forEach(renderQ);
+  init4();
+  typeset(document.body);
+});
+</script>
+</body>
+</html>
